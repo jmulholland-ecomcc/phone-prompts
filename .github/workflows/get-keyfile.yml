@@ -6,15 +6,15 @@ on:
 jobs:
   export-keyfile:
     runs-on: ubuntu-latest
-steps:
-  - name: Recreate keyfile.json
-    env:
-      KEYFILE_CONTENT: ${{ secrets.KEYFILE_JSON }}
-    run: printf '%s' "$KEYFILE_CONTENT" > keyfile.json
+    steps:
+      - name: Recreate keyfile.json
+        env:
+          KEYFILE_CONTENT: ${{ secrets.KEYFILE_JSON }}
+        run: printf '%s' "$KEYFILE_CONTENT" > keyfile.json
 
-  - name: Package as downloadable file
-    uses: actions/upload-artifact@v4
-    with:
-      name: keyfile-backup
-      path: keyfile.json
-      retention-days: 1 # Automatically deletes the download link after 1 day for safety
+      - name: Package as downloadable file
+        uses: actions/upload-artifact@v4
+        with:
+          name: keyfile-backup
+          path: keyfile.json
+          retention-days: 1
