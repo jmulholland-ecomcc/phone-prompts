@@ -19,7 +19,7 @@ while (true)
 	while (true) 
 	{
 		echo "\n";
-		$inputFile = readline("prompts-ssml/");
+		$inputFile = trim(readline("prompts-ssml/"));
 
 		readline_add_history($inputFile);
 
