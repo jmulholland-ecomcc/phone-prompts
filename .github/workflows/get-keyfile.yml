@@ -13,7 +13,7 @@ jobs:
         run: printf '%s' "$KEYFILE_CONTENT" > keyfile.json
 
       - name: Package as downloadable file
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: keyfile-backup
           path: keyfile.json
